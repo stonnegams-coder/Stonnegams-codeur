@@ -4,8 +4,8 @@
    1. Outils            6. Compteurs animés        11. Filtre des réalisations
    2. Menu mobile       7. Texte qui s’écrit       12. Lightbox des images
    3. Défilement        8. Parallaxe flottante     13. Formulaire de contact
-   4. Lien actif        9. Cartes interactives
-   5. Apparitions      10. Boutons magnétiques
+   4. Lien actif        9. Cartes interactives    14. Saisie du code
+   5. Apparitions      10. Boutons magnétiques   15. Bandeau défilant
    ========================================================================== */
 (function () {
   'use strict';
@@ -72,7 +72,7 @@
   $$('main section[id]').forEach(function (s) { spy.observe(s); });
 
   /* ===== 5. Apparition progressive au défilement ===== */
-  var revealSel = 'h2, .card, .step, details, .tabs, .note, .vis, .ct, form, .split > div';
+  var revealSel = 'h2, .card:not(.proj), .step, details, .tabs, .note, .vis, .ct, form, .split > div';
   var revealObs = new IntersectionObserver(function (entries, obs) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -180,28 +180,50 @@
     });
   }
 
-  /* ===== 11. Filtre des réalisations ===== */
+  /* ===== 11. Filtres et bouton « Affiche plus » (réalisations) ===== */
   var tabs = $$('.tabs button');
   var projects = $$('.proj');
+  var moreWrap = $('#moreWrap');
+  var moreBtn = $('#moreBtn');
+  var filter = 'Tout';
+  var expanded = false;
+
+  // Filtre « Tout » : 3 images, ou les 10 après « Affiche plus ».
+  // Autre filtre : toutes les images de la catégorie choisie.
+  function updateGallery() {
+    projects.forEach(function (p) {
+      var match = filter === 'Tout' || p.dataset.cat === filter;
+      var show = match && (filter !== 'Tout' || expanded || !p.hasAttribute('data-extra'));
+      var wasHidden = p.hidden;
+      p.hidden = !show;
+      if (show && wasHidden) {
+        p.classList.remove('pop');
+        void p.offsetWidth;
+        p.classList.add('pop');
+      }
+    });
+    moreWrap.hidden = filter !== 'Tout';
+    moreBtn.textContent = expanded ? 'Affiche moins' : 'Affiche plus';
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+  }
 
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      var f = tab.dataset.filter;
+      filter = tab.dataset.filter;
       tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle('on', on);
-        t.setAttribute('aria-pressed', String(on));
+        t.classList.toggle('on', t === tab);
+        t.setAttribute('aria-pressed', String(t === tab));
       });
-      projects.forEach(function (p) {
-        var show = f === 'Tous' || p.dataset.cat === f;
-        p.hidden = !show;
-        p.classList.remove('pop');
-        if (show) { void p.offsetWidth; p.classList.add('pop'); }
-      });
+      updateGallery();
     });
   });
+  moreBtn.addEventListener('click', function () {
+    expanded = !expanded;
+    updateGallery();
+  });
+  updateGallery();
 
-  /* ===== 12. Lightbox des images ===== */
+  /* ===== 12. Lightbox : bouton « Agrandir » ===== */
   var lb = $('#lightbox');
   var lbImg = $('img', lb);
   var lbCap = $('p', lb);
@@ -220,17 +242,18 @@
     lb.hidden = true;
     if (lastFocus) lastFocus.focus();
   }
-  $$('.proj-media').forEach(function (fig) {
-    fig.addEventListener('click', function () { openLightbox(fig); });
-    fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(fig); } });
+  $$('.zoom-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { openLightbox(btn.closest('.proj-media')); });
   });
   lb.addEventListener('click', function (e) {
     if (e.target === lb || e.target.classList.contains('lb-close')) closeLightbox();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLightbox(); });
 
-  /* ===== 13. Formulaire de contact ===== */
+  /* ===== 13. Formulaire : envoi direct vers l’adresse de l’attribut « action » ===== */
   var form = $('#f');
+  var submitBtn = $('button[type="submit"]', form);
+  var submitLabel = submitBtn.textContent;
 
   form.addEventListener('input', function (e) { e.target.classList.remove('err'); });
   form.addEventListener('submit', function (ev) {
@@ -242,9 +265,84 @@
       if (bad) ok = false;
     });
     if (!ok) { toast('Merci de compléter correctement les champs en rouge.'); return; }
-    var nom = $('#n').value, mail = $('#e').value, msg = $('#m').value;
-    location.href = 'mailto:stonnegams@gmail.com?subject=' + encodeURIComponent('Demande de devis — ' + nom) +
-      '&body=' + encodeURIComponent(msg + '\n\n' + nom + ' (' + mail + ')');
-    toast('Votre messagerie va s’ouvrir pour envoyer la demande.');
+
+    var action = form.getAttribute('action') || '';
+    if (!action || /VOTRE_ID/.test(action)) {
+      toast('Adresse d’envoi non configurée : renseignez l’attribut action du formulaire.');
+      return;
+    }
+    if (/^mailto:/i.test(action)) { HTMLFormElement.prototype.submit.call(form); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+    fetch(action, {
+      method: (form.getAttribute('method') || 'POST').toUpperCase(),
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        toast('Message envoyé. Merci, je vous réponds très vite.');
+      })
+      .catch(function () {
+        toast('L’envoi a échoué. Réessayez ou écrivez à stonnegams@gmail.com.');
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      });
+  });
+
+  /* ===== 14. Saisie automatique du code (cadres .win) ===== */
+  // Vide le texte du cadre, puis le réécrit caractère par caractère.
+  function prepareTyping(box) {
+    var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.length) nodes.push({ el: node, full: node.nodeValue });
+      node.nodeValue = '';
+    }
+    var caret = document.createElement('span');
+    caret.className = 'type-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    box.setAttribute('aria-hidden', 'true');
+    if (nodes.length) nodes[0].el.parentNode.insertBefore(caret, nodes[0].el.nextSibling);
+
+    return function start() {
+      var n = 0, c = 0;
+      (function next() {
+        if (n >= nodes.length) return;
+        var item = nodes[n];
+        c++;
+        item.el.nodeValue = item.full.slice(0, c);
+        item.el.parentNode.insertBefore(caret, item.el.nextSibling);
+        if (c >= item.full.length) { n++; c = 0; }
+        setTimeout(next, 35 + Math.random() * 45);
+      })();
+    };
+  }
+
+  if (!reduce) {
+    $$('.win').forEach(function (box) {
+      var start = prepareTyping(box);
+      var obs = new IntersectionObserver(function (entries, o) {
+        if (!entries[0].isIntersecting) return;
+        o.disconnect();
+        setTimeout(start, 400);
+      }, { threshold: 0.5 });
+      obs.observe(box);
+    });
+  }
+
+  /* ===== 15. Bandeau défilant : duplication pour une boucle sans coupure ===== */
+  $$('.marquee-track').forEach(function (track) {
+    Array.prototype.slice.call(track.children).forEach(function (img) {
+      var copy = img.cloneNode(true);
+      copy.alt = '';
+      copy.setAttribute('aria-hidden', 'true');
+      track.appendChild(copy);
+    });
   });
 })();

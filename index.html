@@ -10,6 +10,7 @@
     <link rel="icon" href="s (2).png" type="image/x-icon">
   </head>
   <body>
+
     <div class="progress" id="progress">
     </div>
     <div class="bg-orbs" aria-hidden="true">
@@ -17,6 +18,7 @@
       <span></span>
       <span></span>
     </div>
+
     <header>
       <div class="w">
         <a class="logo" href="#accueil"><i>S</i>Stonnegams</a>
@@ -33,11 +35,32 @@
       </div>
     </header>
     <main>
+
       <!-- ===== Section : accueil ===== -->
       <section id="accueil" class="w hero">
         <div>
           <span class="tag">Développement web &amp; solutions numériques</span>
           <h1>Votre présence en ligne, <span>conçue pour valoriser votre activité.</span></h1>
+          <div class="marquee" aria-label="Aperçus de sites web">
+            <div class="marquee-row">
+              <div class="marquee-track">
+                <img src="images/Ex-1.png" alt="Aperçu de site web 1" width="168" height="112">
+                <img src="images/2.jpeg" alt="Aperçu de site web 2" width="168" height="112">
+                <img src="images/3.jpeg" alt="Aperçu de site web 3" width="168" height="112">
+                <img src="images/4.jpeg" alt="Aperçu de site web 4" width="168" height="112">
+                <img src="images/5.jpeg" alt="Aperçu de site web 5" width="168" height="112">
+              </div>
+            </div>
+            <div class="marquee-row rev">
+              <div class="marquee-track">
+                <img src="images/6.jpeg" alt="Aperçu de site web 6" width="168" height="112">
+                <img src="images/7.jpeg" alt="Aperçu de site web 7" width="168" height="112">
+                <img src="images/8.jpeg" alt="Aperçu de site web 8" width="168" height="112">
+                <img src="images/9.jpeg" alt="Aperçu de site web 9" width="168" height="112">
+                <img src="images/10.jpeg" alt="Aperçu de site web 10" width="168" height="112">
+              </div>
+            </div>
+          </div>
           <p class="typed-line">Des sites vitrines pour <strong id="typed">votre activité</strong><span class="caret" aria-hidden="true"></span></p>
           <p>Je conçois des sites web modernes, professionnels et adaptés aux besoins des entreprises, des établissements scolaires et des organisations. De la conception à la mise en ligne, chaque projet est réalisé avec soin : design, expérience utilisateur et qualité technique.</p>
           <div class="bt">
@@ -54,6 +77,7 @@
           <span class="chip c4" data-depth="34">Responsive</span>
         </div>
       </section>
+
       <div class="w">
         <div class="g stats">
           <div class="card">
@@ -74,6 +98,7 @@
           </div>
         </div>
       </div>
+
       <section class="w">
         <span class="tag">Pourquoi Stonnegams ?</span>
         <h2>Pourquoi travailler avec moi</h2>
@@ -116,6 +141,7 @@
         </div>
       </section>
       <!-- ===== Section : apropos ===== -->
+
       <section id="apropos" class="w split">
         <div class="vis vis-about">
           <div class="win win-about">HTML<br>CSS<br>JavaScript<br><b>// Kinshasa, RDC</b></div>
@@ -129,6 +155,7 @@
           <p>📍 Kinshasa, République démocratique du Congo</p>
         </div>
       </section>
+
       <!-- ===== Section : profil ===== -->
       <section id="profil" class="w split">
         <div>
@@ -142,6 +169,7 @@
           <span class="badge-float">📍 Kinshasa, RDC</span>
         </div>
       </section>
+
       <!-- ===== Section : services ===== -->
       <section id="services" class="w">
         <span class="tag">Services</span>
@@ -181,69 +209,98 @@
           <p>Corrections techniques, modifications de textes et d’images, ajout de sections, vérification des fonctionnalités, assistance à la gestion du site. Les fonctionnalités avancées (serveur, base de données, espace d’administration) font l’objet d’une étude technique et d’un devis spécifique.</p>
         </div>
       </section>
+
       <!-- ===== Section : realisations ===== -->
       <section id="realisations" class="w">
         <span class="tag">Réalisations</span>
         <h2>Des projets conçus pour répondre à des besoins concrets</h2>
         <p>Chaque projet démontre mes compétences en structuration HTML, conception d’interfaces, intégration CSS et interactions JavaScript.</p>
         <div class="tabs" role="group" aria-label="Filtrer les réalisations">
-          <button type="button" data-filter="Tous" class="on" aria-pressed="true">Tous</button>
-          <button type="button" data-filter="Écoles" class="" aria-pressed="false">Écoles</button>
-          <button type="button" data-filter="Hôtels" class="" aria-pressed="false">Hôtels</button>
-          <button type="button" data-filter="Restaurants" class="" aria-pressed="false">Restaurants</button>
+          <button type="button" data-filter="Tout" class="on" aria-pressed="true">Tout</button>
+          <button type="button" data-filter="École" aria-pressed="false">École</button>
+          <button type="button" data-filter="Hôtel" aria-pressed="false">Hôtel</button>
+          <button type="button" data-filter="Restaurant" aria-pressed="false">Restaurant</button>
         </div>
         <div class="g g3" id="proj">
-          <article class="card proj" data-cat="Écoles">
-            <figure class="proj-media" tabindex="0" role="button" aria-label="Agrandir l’aperçu de Académie Horizon">
-              <img src="images/Ex-1.png" alt="Aperçu du site de démonstration Académie Horizon" width="600" height="400" loading="lazy">
-              <span class="badge">Écoles</span>
+          <article class="card proj" data-cat="École">
+            <figure class="proj-media">
+              <img src="images/Ex-1.png" alt="Exemple de site de école n° 1" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 1">Agrandir</button>
             </figure>
-            <div class="bd">
-              <h3>Académie Horizon</h3>
-              <p>Présenter programmes, admissions et actualités.</p>
-              <ul>
-                <li>Type : site d’établissement scolaire</li>
-                <li>Technologies : HTML, CSS, JavaScript</li>
-                <li>8 pages · projet de démonstration</li>
-              </ul>
-              <a class="btn o sm" href="#contact">Voir la démonstration</a>
-            </div>
           </article>
-          <article class="card proj" data-cat="Hôtels">
-            <figure class="proj-media" tabindex="0" role="button" aria-label="Agrandir l’aperçu de Résidence Lumière">
-              <img src="images/Ex-2.png" alt="Aperçu du site de démonstration Résidence Lumière" width="600" height="400" loading="lazy">
-              <span class="badge">Hôtels</span>
+          <article class="card proj" data-cat="Hôtel">
+            <figure class="proj-media">
+              <img src="images/Ex-2.png" alt="Exemple de site de hôtel n° 1" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de hôtel n° 1">Agrandir</button>
             </figure>
-            <div class="bd">
-              <h3>Résidence Visita Suite</h3>
-              <p>Chambres, galerie, services et contact.</p>
-              <ul>
-                <li>Type : site d’hôtel</li>
-                <li>Technologies : HTML, CSS, JavaScript</li>
-                <li>7 pages · projet de démonstration</li>
-              </ul>
-              <a class="btn o sm" href="#contact">Voir la démonstration</a>
-            </div>
           </article>
-          <article class="card proj" data-cat="Restaurants">
-            <figure class="proj-media" tabindex="0" role="button" aria-label="Agrandir l’aperçu de Maison Savane">
-              <img src="images/Ex-3.png" alt="Aperçu du site de démonstration Maison Savane" width="600" height="400" loading="lazy">
-              <span class="badge">Cosmétique</span>
+          <article class="card proj" data-cat="Restaurant">
+            <figure class="proj-media">
+              <img src="images/2.jpeg" alt="Exemple de site de restaurant n° 1" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de restaurant n° 1">Agrandir</button>
             </figure>
-            <div class="bd">
-              <h3>Maison Savane</h3>
-              <p>Menu, galerie, horaires et contact pour acheter des produits.</p>
-              <ul>
-                <li>Type : site de restaurant</li>
-                <li>Technologies : HTML, CSS, JavaScript</li>
-                <li>5 pages · projet de démonstration</li>
-              </ul>
-              <a class="btn o sm" href="#contact">Voir la démonstration</a>
-            </div>
           </article>
+          <article class="card proj" data-cat="École" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/10.jpeg" alt="Exemple de site de école n° 2" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 2">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="Hôtel" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/3.jpeg" alt="Exemple de site de hôtel n° 2" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de hôtel n° 2">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="Restaurant" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/4.jpeg" alt="Exemple de site de restaurant n° 2" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de restaurant n° 2">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="École" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/6.jpeg" alt="Exemple de site de école n° 3" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 3">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="Hôtel" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/5.jpeg" alt="Exemple de site de hôtel n° 3" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de hôtel n° 3">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="Restaurant" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/7.jpeg" alt="Exemple de site de restaurant n° 3" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de restaurant n° 3">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="École" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/8.jpeg" alt="Exemple de site de école n° 4" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 4">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="École" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/11.jpeg" alt="Exemple de site de école n° 4" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 4">Agrandir</button>
+            </figure>
+          </article>
+          <article class="card proj" data-cat="École" data-extra hidden>
+            <figure class="proj-media">
+              <img src="images/12.jpeg" alt="Exemple de site de école n° 4" width="600" height="400" loading="lazy">
+              <button class="zoom-btn" type="button" aria-label="Agrandir l’image : exemple de site de école n° 4">Agrandir</button>
+            </figure>
+          </article>
+        </div>
+        <div class="more-wrap" id="moreWrap">
+          <button class="btn o" id="moreBtn" type="button" aria-expanded="false" aria-controls="proj">Affiche plus</button>
         </div>
         <p class="note">Certaines réalisations sont des projets de démonstration conçus pour illustrer mes possibilités. Elles peuvent servir de base à un projet personnalisé, adapté à votre identité et à vos besoins.</p>
       </section>
+
       <!-- ===== Section : processus ===== -->
       <section id="processus" class="w">
         <span class="tag">Processus de travail</span>
@@ -293,6 +350,7 @@
           </div>
         </div>
       </section>
+
       <!-- ===== Section : tarifs ===== -->
       <section id="tarifs" class="w">
         <span class="tag">Tarification</span>
@@ -347,6 +405,7 @@
         </div>
         <p class="note">Tarifs indicatifs : le prix définitif est confirmé dans le devis. Nom de domaine, hébergement, abonnements externes, licences payantes, production de contenus et fonctionnalités supplémentaires sont facturés séparément si nécessaires.</p>
       </section>
+
       <!-- ===== Section : paiement ===== -->
       <section id="paiement" class="w">
         <span class="tag">Modalités de paiement</span>
@@ -384,6 +443,7 @@
           </div>
         </div>
       </section>
+
       <!-- ===== Section : maintenance ===== -->
       <section id="maintenance" class="w">
         <span class="tag">Maintenance et suivi</span>
@@ -423,6 +483,7 @@
         </div>
         <p class="note">La maintenance fait l’objet d’un accord distinct précisant interventions, fréquence et délais. Hébergement, domaine et abonnements externes restent distincts.</p>
       </section>
+
       <section class="w">
         <div class="g g2">
           <div class="card">
@@ -445,6 +506,7 @@
           </div>
         </div>
       </section>
+
       <!-- ===== Section : faq ===== -->
       <section id="faq" class="w narrow">
         <span class="tag">FAQ</span>
@@ -500,6 +562,7 @@
           </details>
         </div>
       </section>
+
       <!-- ===== Section : contact ===== -->
       <section id="contact" class="w split top">
         <div class="ct">
@@ -511,15 +574,19 @@
           <p>✉️ <a href="mailto:stonnegams@gmail.com" class="link">stonnegams@gmail.com</a></p>
           <p>💬 WhatsApp : <a href="https://wa.me/+243844583063" class="link" target="_blank">+243 844 583 063</a></p>
         </div>
-        <form id="f" novalidate action="https://formspree.io/f/mrpqdrep" aria-label="Formulaire de contact" method="POST">
+        <!-- Renseignez dans « action » l’adresse d’envoi des messages (ex. : https://formspree.io/f/mrpqdrep) -->
+        <form id="f" action="https://formspree.io/f/mrpqdrep" method="post" novalidate>
           <p class="form-intro">Présentez votre projet en quelques lignes. Je vous contacterai pour discuter de vos besoins.</p>
-          <input id="n" placeholder="Votre nom" aria-label="Votre nom" required>
-          <input id="e" type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required>
-          <textarea id="m" placeholder="Votre projet" aria-label="Votre projet" required></textarea>
-          <button  class="btn form-btn" type="submit">Demander un devis</button>
+          <input id="n" name="nom" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom" required>
+          <input id="e" name="email" type="email" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required>
+          <textarea id="m" name="message" placeholder="Votre projet" aria-label="Votre projet" required></textarea>
+          <button class="btn form-btn" type="submit">Demander un devis</button>
         </form>
       </section>
+      <!-- ===== Section : contact ===== -->
     </main>
+
+
     <!-- ===== Pied de page ===== -->
     <footer>
       <div class="w">
@@ -560,7 +627,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite">
     </div>
-    <script src="js/script.js"></script>
-    <script src="index.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
